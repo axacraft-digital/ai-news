@@ -5,3 +5,5 @@ export { fetchLobsters } from "./lobsters";
 export { fetchArxiv } from "./arxiv";
 export { fetchProductHunt } from "./producthunt";
 export { fetchTechRSS } from "./techrss";
+export { fetchAnthropic } from "./anthropic";
+export { fetchOpenAI } from "./openai";

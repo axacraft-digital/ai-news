@@ -8,6 +8,8 @@ import {
   fetchArxiv,
   fetchProductHunt,
   fetchTechRSS,
+  fetchAnthropic,
+  fetchOpenAI,
 } from "./sources";
 
 export interface DailyFeed {
@@ -26,6 +28,8 @@ export async function aggregateFeed(): Promise<DailyFeed> {
     fetchArxiv(),
     fetchProductHunt(),
     fetchTechRSS(),
+    fetchAnthropic(),
+    fetchOpenAI(),
   ]);
 
   const allItems: FeedItem[] = [];
@@ -37,6 +41,8 @@ export async function aggregateFeed(): Promise<DailyFeed> {
     "arxiv",
     "producthunt",
     "techrss",
+    "anthropic",
+    "openai",
   ];
 
   const sourceStats: Record<string, number> = {};

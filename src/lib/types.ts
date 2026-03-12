@@ -18,7 +18,9 @@ export type Source =
   | "producthunt"
   | "arxiv"
   | "lobsters"
-  | "techrss";
+  | "techrss"
+  | "anthropic"
+  | "openai";
 
 export interface SourceMeta {
   name: string;
@@ -69,5 +71,17 @@ export const SOURCE_META: Record<Source, SourceMeta> = {
     icon: "TN",
     color: "#0066CC",
     url: "#",
+  },
+  anthropic: {
+    name: "Anthropic",
+    icon: "A",
+    color: "#D4A27F",
+    url: "https://www.anthropic.com/news",
+  },
+  openai: {
+    name: "OpenAI",
+    icon: "OA",
+    color: "#10A37F",
+    url: "https://openai.com/blog",
   },
 };

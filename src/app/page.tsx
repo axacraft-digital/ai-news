@@ -1,22 +1,10 @@
 import { aggregateFeed } from "@/lib/aggregator";
 import { SOURCE_META } from "@/lib/types";
 import type { FeedItem, Source } from "@/lib/types";
+import { TimeAgo, FormattedDate, FormattedTime } from "./client-components";
 
 // Revalidate every hour
 export const revalidate = 3600;
-
-function timeAgo(timestamp: string): string {
-  const seconds = Math.floor(
-    (Date.now() - new Date(timestamp).getTime()) / 1000
-  );
-  if (seconds < 60) return "just now";
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes}m ago`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
-  const days = Math.floor(hours / 24);
-  return `${days}d ago`;
-}
 
 function ScoreBadge({ score }: { score: number }) {
   const color =
@@ -70,7 +58,7 @@ function FeedCard({ item }: { item: FeedItem }) {
             {item.engagement > 0 && (
               <span>{item.engagement.toLocaleString()} pts</span>
             )}
-            <span>{timeAgo(item.timestamp)}</span>
+            <TimeAgo timestamp={item.timestamp} />
             {item.tags?.slice(0, 3).map((tag) => (
               <span
                 key={tag}
@@ -114,13 +102,7 @@ function SourceStats({
 
 export default async function DashboardPage() {
   const feed = await aggregateFeed();
-  const now = new Date();
-  const dateStr = now.toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const nowIso = new Date().toISOString();
 
   // Group by source
   const sourceGroups = feed.items.reduce(
@@ -146,13 +128,10 @@ export default async function DashboardPage() {
             </p>
           </div>
           <div className="text-right text-xs text-zinc-600">
-            <div>{dateStr}</div>
+            <div><FormattedDate iso={nowIso} /></div>
             <div>
               Updated{" "}
-              {new Date(feed.fetchedAt).toLocaleTimeString("en-US", {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
+              <FormattedTime iso={feed.fetchedAt} />
             </div>
           </div>
         </div>
@@ -218,7 +197,7 @@ export default async function DashboardPage() {
       <footer className="mt-12 border-t border-card-border pt-6 pb-8 text-center text-xs text-zinc-700">
         <p>
           AI Radar by Axacraft | Hacker News, GitHub, Reddit, ArXiv,
-          Product Hunt, Lobste.rs, Tech RSS
+          Product Hunt, Lobste.rs, Tech RSS, Anthropic, OpenAI
         </p>
         <p className="mt-1">
           Refreshes hourly. Relevance scored against AI/agentic/dev-tooling taxonomy.
